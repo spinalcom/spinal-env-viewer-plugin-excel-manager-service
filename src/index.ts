@@ -22,6 +22,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 
+/// <reference types="node" preserve="true" />
 import CreateExcel from "./classes/CreateExcel";
 import ConvertExcel from "./classes/convertExcel";
 import { readFileSync } from "fs";

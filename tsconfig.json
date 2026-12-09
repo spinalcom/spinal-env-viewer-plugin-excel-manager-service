@@ -1,20 +1,19 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "*": ["types/*"]
-    },
     "skipLibCheck": false,
-    "target": "es2015",
-    "module": "commonjs",
+    "target": "es2019",
+    "module": "node20",
+    "moduleResolution": "node16",
+    "strict": false,
+    "types": ["node"],
+    "rootDir": "src",
     "outDir": "dist",
     "sourceMap": true,
     "declaration": true,
     "declarationDir": "declarations"
-
   },
   "include": [
-    "src/**/*.ts",
+    "src/**/*.ts"
   ],
   "exclude": [
     "node_modules"

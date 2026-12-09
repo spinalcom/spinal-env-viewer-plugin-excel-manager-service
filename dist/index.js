@@ -22,56 +22,49 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.excelManager = exports.SpinalExcelManager = void 0;
-const CreateExcel_1 = require("./classes/CreateExcel");
-const convertExcel_1 = require("./classes/convertExcel");
+/// <reference types="node" preserve="true" />
+const CreateExcel_1 = __importDefault(require("./classes/CreateExcel"));
+const convertExcel_1 = __importDefault(require("./classes/convertExcel"));
 const fs_1 = require("fs");
 // console.log("FileReader", FileReader)
 class SpinalExcelManager {
     static export(argExcelsData) {
         let excelsData = Array.isArray(argExcelsData) ? argExcelsData : [argExcelsData];
-        let promises = excelsData.map((excel) => __awaiter(this, void 0, void 0, function* () {
+        let promises = excelsData.map(async (excel) => {
             let createExcel = new CreateExcel_1.default(excel.data);
-            yield createExcel.createSheet();
+            await createExcel.createSheet();
             return createExcel.getWorkbook();
-        }));
+        });
         return Promise.all(promises);
     }
     static exportViaWorkbook(argExcelsData) {
         let excelsData = Array.isArray(argExcelsData) ? argExcelsData : [argExcelsData];
-        let promises = excelsData.map((excel) => __awaiter(this, void 0, void 0, function* () {
+        let promises = excelsData.map(async (excel) => {
             let createExcel = new CreateExcel_1.default(excel.data);
-            yield createExcel.createSheet();
+            await createExcel.createSheet();
             return createExcel.getWorkbookInstance();
-        }));
+        });
         return Promise.all(promises);
     }
-    static convertExcelToJson(file) {
-        return __awaiter(this, void 0, void 0, function* () {
-            // console.log(file);
-            let buffer;
-            if (typeof file === "string") {
-                buffer = (0, fs_1.readFileSync)(file);
-            }
-            else {
-                buffer = file;
-            }
-            if (typeof window !== "undefined") {
-                return this.convertInNavigator(buffer);
-            }
-            const convertExcel = new convertExcel_1.default();
-            return convertExcel.toJson(buffer);
-        });
+    static async convertExcelToJson(file) {
+        // console.log(file);
+        let buffer;
+        if (typeof file === "string") {
+            buffer = (0, fs_1.readFileSync)(file);
+        }
+        else {
+            buffer = file;
+        }
+        if (typeof window !== "undefined") {
+            return this.convertInNavigator(buffer);
+        }
+        const convertExcel = new convertExcel_1.default();
+        return convertExcel.toJson(buffer);
     }
     static convertConfigurationFile(file) {
         const headerRow = 6;
@@ -79,11 +72,11 @@ class SpinalExcelManager {
         const fileReader = new FileReader();
         // console.log("file", file);
         return new Promise((resolve, reject) => {
-            fileReader.onload = (_file) => __awaiter(this, void 0, void 0, function* () {
+            fileReader.onload = async (_file) => {
                 const data = _file.target.result;
-                const json = yield convertExcel.configurationToJson(data);
+                const json = await convertExcel.configurationToJson(data);
                 return resolve(json);
-            });
+            };
             ///////////////////////////////////////////////
             //                  On Error
             ///////////////////////////////////////////////
@@ -97,11 +90,11 @@ class SpinalExcelManager {
         const convertExcel = new convertExcel_1.default();
         const fileReader = new FileReader();
         return new Promise((resolve, reject) => {
-            fileReader.onload = (_file) => __awaiter(this, void 0, void 0, function* () {
+            fileReader.onload = async (_file) => {
                 const data = _file.target.result;
-                const json = yield convertExcel.toJson(data);
+                const json = await convertExcel.toJson(data);
                 return resolve(json);
-            });
+            };
             //     ///////////////////////////////////////////////
             //     //                  On Error
             //     ///////////////////////////////////////////////

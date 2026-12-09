@@ -1,4 +1,4 @@
-/// <reference types="node" />
+/// <reference types="node" preserve="true" />
 export default class SpinalExcelManager {
     static export(argExcelsData: Array<any> | Object): Promise<import("exceljs").Buffer[]>;
     static exportViaWorkbook(argExcelsData: Array<any> | Object): Promise<import("exceljs").Workbook[]>;

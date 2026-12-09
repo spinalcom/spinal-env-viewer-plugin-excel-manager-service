@@ -22,68 +22,88 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 Object.defineProperty(exports, "__esModule", { value: true });
-const Excel = require("exceljs");
+const Excel = __importStar(require("exceljs"));
 class ConvertExcel {
     constructor() {
         this.workbook = new Excel.Workbook();
     }
-    toJson(data, headerRow = 1) {
-        return __awaiter(this, void 0, void 0, function* () {
-            yield this.workbook.xlsx.load(data);
-            let result = {};
-            this.workbook.eachSheet((sheet) => {
-                result[sheet.name] = this._convertSheetToJson(sheet);
-                // let begin = headerRow + 1;
-                // const end = sheet.rowCount;
-                // result[sheet.name] = [];
-                // for (; begin <= end; begin++) {
-                //     let res = {};
-                //     let headers = this._getHeaders(sheet); // get headers
-                //     headers.forEach(header => {
-                //         res[header] = this._getValueByColumnHeader(sheet, begin, headers, header);
-                //     })
-                //     result[sheet.name].push(res);
-                // }
-            });
-            return result;
+    async toJson(data, headerRow = 1) {
+        await this.workbook.xlsx.load(data);
+        let result = {};
+        this.workbook.eachSheet((sheet) => {
+            result[sheet.name] = this._convertSheetToJson(sheet);
+            // let begin = headerRow + 1;
+            // const end = sheet.rowCount;
+            // result[sheet.name] = [];
+            // for (; begin <= end; begin++) {
+            //     let res = {};
+            //     let headers = this._getHeaders(sheet); // get headers
+            //     headers.forEach(header => {
+            //         res[header] = this._getValueByColumnHeader(sheet, begin, headers, header);
+            //     })
+            //     result[sheet.name].push(res);
+            // }
         });
+        return result;
     }
-    configurationToJson(data) {
-        return __awaiter(this, void 0, void 0, function* () {
-            yield this.workbook.xlsx.load(data);
-            // let result = {}
-            // this.workbook.eachSheet((sheet) => {
-            //     let begin = headerRow + 1;
-            //     const end = sheet.rowCount;
-            //     result[sheet.name] = [];
-            //     let headers = this._getHeaders(sheet);
-            //     for (; begin <= end; begin++) {
-            //         let res = {};
-            //         headers.forEach(header => {
-            //             const row = sheet.getRow(begin);
-            //             res[header] = this._getValueByColumnHeader(sheet, header);
-            //         })
-            //         for (let index = 1; index <= 3; index++) {
-            //             const header = this._getHeaders(sheet);
-            //             const key = header[0].replace(":", "").trim();
-            //             const value = header[1];
-            //             res[key] = value;
-            //         }
-            //         result[sheet.name].push(res);
-            //     }
-            // })
-            // return result;
-        });
+    async configurationToJson(data) {
+        await this.workbook.xlsx.load(data);
+        // let result = {}
+        // this.workbook.eachSheet((sheet) => {
+        //     let begin = headerRow + 1;
+        //     const end = sheet.rowCount;
+        //     result[sheet.name] = [];
+        //     let headers = this._getHeaders(sheet);
+        //     for (; begin <= end; begin++) {
+        //         let res = {};
+        //         headers.forEach(header => {
+        //             const row = sheet.getRow(begin);
+        //             res[header] = this._getValueByColumnHeader(sheet, header);
+        //         })
+        //         for (let index = 1; index <= 3; index++) {
+        //             const header = this._getHeaders(sheet);
+        //             const key = header[0].replace(":", "").trim();
+        //             const value = header[1];
+        //             res[key] = value;
+        //         }
+        //         result[sheet.name].push(res);
+        //     }
+        // })
+        // return result;
     }
     _convertSheetToJson(sheet) {
         const headers = this._getHeaders(sheet);

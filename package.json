@@ -8,18 +8,18 @@
 		"build": "rimraf dist declarations && tsc",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
+	"engines": {
+		"node": ">=24"
+	},
 	"dependencies": {
-		"blob-to-stream": "^1.0.3",
-		"exceljs": "^4.4.0",
-		"filereader": "^0.10.3",
-		"rimraf": "^6.0.1",
-		"ts-loader": "^9.5.1"
+		"exceljs": "^4.4.0"
 	},
 	"keywords": [],
 	"author": "",
 	"license": "ISC",
 	"devDependencies": {
-		"@types/node": "^20.14.0",
-		"typescript": "^5.4.5"
+		"@types/node": "^24.19.4",
+		"rimraf": "^6.1.4",
+		"typescript": "^6.0.3"
 	}
 }
